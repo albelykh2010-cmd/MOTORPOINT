@@ -483,7 +483,9 @@
   border-radius: var(--radius-control);
   font-size: 0.875rem;
   transition: transform 0.18s var(--ease);
+  text-align: left;
 }
+.channel-link:disabled { cursor: default; }
 .channel-link:first-child {
   grid-column: 1/-1;
 }
@@ -495,7 +497,7 @@
 .channel-link > svg:last-child:not(:first-child) {
   margin-left: auto;
 }
-.channel-link:hover {
+.channel-link:not(:disabled):hover {
   border-color: var(--accent);
   transform: translateY(-1px);
 }

@@ -108,6 +108,37 @@ test("отправка, повтор запроса, отказ Telegram и за
     );
     assert.equal(calls.length, 2);
     assert.ok(calls[1].body.text.includes("администратор"));
+    res = response();
+    await webhook(
+      {
+        method: "POST",
+        headers: { "x-telegram-bot-api-secret-token": "unit-secret" },
+        body: {
+          callback_query: {
+            id: "test-callback",
+            from: { id: 123456 },
+            data: "status:work",
+            message: {
+              message_id: 1,
+              chat: { id: 123456, type: "private" },
+              text: "MOTORPOINT\n#заявка test\nСтатус: Новая\nКлиент: Тест",
+              reply_markup: {
+                inline_keyboard: [
+                  [{ text: "Написать", url: "https://t.me/example_user" }],
+                ],
+              },
+            },
+          },
+        },
+      },
+      res,
+    );
+    assert.equal(res.code, 200);
+    assert.ok(calls[2].body.text.includes("Статус: В работе"));
+    assert.equal(
+      calls[2].body.reply_markup.inline_keyboard[0][0].url,
+      "https://t.me/example_user",
+    );
     globalThis.fetch = async () => ({
       ok: false,
       json: async () => ({ ok: false }),

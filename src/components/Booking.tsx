@@ -19,6 +19,7 @@ import {
 } from "../domain.mjs";
 import { EstimateSummary, ServicePicker } from "./Services";
 import { SectionTitle, VehicleFields } from "./UI";
+import { sendRequest, useDeliveryEnabled } from "../lib/requests";
 
 export const dateLabel = (date: string) =>
   new Intl.DateTimeFormat("ru-RU", {
@@ -211,6 +212,10 @@ export default function BookingSection({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [comment, setComment] = useState("");
+  const [telegramContact, setTelegramContact] = useState("");
+  const [website, setWebsite] = useState("");
+  const deliveryEnabled = useDeliveryEnabled();
+  const requestId = useRef(crypto.randomUUID());
   const [consent, setConsent] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -266,7 +271,7 @@ export default function BookingSection({
       return copy;
     });
   }
-  function save() {
+  async function save() {
     if (guard.current) return;
     const validation = validateContacts({ name, phone, consent });
     setErrors(validation);
@@ -282,13 +287,39 @@ export default function BookingSection({
       setStep(1);
       return;
     }
+    if (
+      deliveryEnabled &&
+      telegramContact &&
+      !/^@?[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(telegramContact.trim())
+    ) {
+      setError("Укажите Telegram в формате @username или оставьте поле пустым");
+      return;
+    }
     guard.current = true;
     setSaving(true);
     try {
+      if (deliveryEnabled)
+        await sendRequest({
+          kind: "booking",
+          requestId: requestId.current,
+          name,
+          phone,
+          telegram: telegramContact,
+          comment,
+          consent,
+          website,
+          vehicle,
+          serviceIds: ids,
+          date,
+          time,
+          editingId,
+        });
       onSave();
       setName("");
       setPhone("");
       setComment("");
+      setTelegramContact("");
+      requestId.current = crypto.randomUUID();
       setConsent(false);
       setSaved(true);
       setError("");
@@ -324,13 +355,16 @@ export default function BookingSection({
               transition={{ duration: 0.3 }}
             >
               <CircleCheck size={48} aria-hidden="true" />
-              <h3>Запись сохранена</h3>
+              <h3>
+                {deliveryEnabled ? "Заявка отправлена" : "Запись сохранена"}
+              </h3>
               <p>
                 Вы выбрали {dateLabel(date)} в {time}.
               </p>
               <p className="muted">
-                Запись сохранена на этом устройстве; заявка в сервис не
-                отправлена.
+                {deliveryEnabled
+                  ? "Администратор получил заявку и свяжется с вами для подтверждения времени. Копия выбора сохранена на этом устройстве."
+                  : "Запись сохранена на этом устройстве; заявка в сервис не отправлена."}
               </p>
               <div className="button-row">
                 <button className="button primary" onClick={openGarage}>
@@ -510,6 +544,31 @@ export default function BookingSection({
                           )}
                         </div>
                       </div>
+                      {deliveryEnabled && (
+                        <label className="field" htmlFor="booking-telegram">
+                          Telegram (необязательно)
+                          <input
+                            id="booking-telegram"
+                            value={telegramContact}
+                            onChange={(e) => setTelegramContact(e.target.value)}
+                            placeholder="@username"
+                            maxLength={33}
+                            autoComplete="off"
+                          />
+                          <small className="fine">
+                            Чтобы администратор мог написать вам в Telegram.
+                          </small>
+                        </label>
+                      )}
+                      <label className="sr-only" aria-hidden="true">
+                        Website
+                        <input
+                          tabIndex={-1}
+                          autoComplete="off"
+                          value={website}
+                          onChange={(e) => setWebsite(e.target.value)}
+                        />
+                      </label>
                       <label className="field" htmlFor="booking-comment">
                         Комментарий (необязательно)
                         <textarea
@@ -534,17 +593,17 @@ export default function BookingSection({
                           }}
                           aria-describedby="local-save-info"
                         />
-                        Я понимаю, что запись сохранится только на этом
-                        устройстве
+                        {deliveryEnabled
+                          ? "Согласен на передачу моих контактных данных администратору через Telegram для обработки заявки"
+                          : "Я понимаю, что запись сохранится только на этом устройстве"}
                       </label>
                       {errors.consent && (
                         <p className="field-error">{errors.consent}</p>
                       )}
                       <p className="fine" id="local-save-info">
-                        Имя, телефон и комментарий используются только для
-                        проверки формы и не сохраняются. Сервис не получит
-                        заявку. Для реальной записи потребуется подключение
-                        системы обслуживания.
+                        {deliveryEnabled
+                          ? "Имя, телефон, Telegram и комментарий будут переданы администратору сервиса. В браузере эти контакты не сохраняются. Время визита подтверждается отдельно."
+                          : "Имя, телефон и комментарий используются только для проверки формы и не сохраняются. Сервис не получит заявку. Для реальной записи потребуется подключение системы обслуживания."}
                       </p>
                       <button type="submit" className="sr-only" tabIndex={-1}>
                         Сохранить запись
@@ -586,14 +645,18 @@ export default function BookingSection({
                     onClick={() => (step < 2 ? navigate(step + 1) : save())}
                   >
                     {saving
-                      ? "Сохранение…"
+                      ? "Отправка…"
                       : step === 0
                         ? "Далее: дата и время"
                         : step === 1
                           ? "Далее: контакты"
-                          : editingId
-                            ? "Сохранить изменения"
-                            : "Сохранить запись"}
+                          : deliveryEnabled
+                            ? editingId
+                              ? "Отправить изменения"
+                              : "Отправить заявку"
+                            : editingId
+                              ? "Сохранить изменения"
+                              : "Сохранить запись"}
                   </button>
                 </div>
                 {step < 2 && (

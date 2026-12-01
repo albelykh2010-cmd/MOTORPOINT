@@ -38,6 +38,7 @@ import StripControls from "./components/StripControls";
 
 import type { Photo } from "./components/PhotoViewer";
 import ContactChannels from "./components/ContactChannels";
+import Inquiry from "./components/Inquiry";
 
 const Prices = lazy(() =>
   import("./components/Services").then((module) => ({
@@ -490,6 +491,7 @@ export default function App() {
                   </div>
                 </div>
                 <ContactChannels />
+                <Inquiry />
                 <div className="contact-buttons">
                   <a className="button primary" href="#calculator">
                     Рассчитать стоимость

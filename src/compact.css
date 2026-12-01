@@ -1,4 +1,8 @@
 /* Seven-section reading page; detailed tasks open in a shared dialog. */
+.inquiry-form {
+  display: grid;
+  gap: 20px;
+}
 .forge-hero h1 {
   font-weight: 800;
   font-size: clamp(32px, 3.62vw, 52px);

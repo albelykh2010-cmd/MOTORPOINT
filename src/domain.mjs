@@ -182,7 +182,7 @@ export function validateContacts({ name, phone, consent }) {
   const digits = phone.replace(/\D/g, "");
   if (!/^[78]\d{10}$/.test(digits))
     errors.phone = "Введите корректный номер телефона";
-  if (!consent) errors.consent = "Подтвердите условия локального сохранения";
+  if (!consent) errors.consent = "Подтвердите согласие на обработку заявки";
   return errors;
 }
 export function saveBooking(bookings, input, now = new Date()) {

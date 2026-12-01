@@ -21,7 +21,11 @@ export async function telegram(method, body) {
     },
   );
   const data = await response.json();
-  if (!response.ok || !data.ok) throw new Error("Telegram delivery failed");
+  if (!response.ok || !data.ok) {
+    const error = new Error("Telegram delivery failed");
+    error.code = Number(data.error_code || response.status);
+    throw error;
+  }
   return data.result;
 }
 export function validSecret(value) {
@@ -58,6 +62,20 @@ export function statusButtons(contactButtons = []) {
 }
 export const siteUrl = () =>
   process.env.SITE_URL || "https://motorpoint.vercel.app";
+export function allowedOrigin(origin) {
+  if (!origin) return true;
+  const allowed = new Set([new URL(siteUrl()).origin]);
+  for (const host of [
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    process.env.VERCEL_URL,
+  ]) {
+    if (host) allowed.add(`https://${host}`);
+  }
+  for (const extra of (process.env.ALLOWED_ORIGINS || "").split(",")) {
+    if (extra.trim()) allowed.add(extra.trim());
+  }
+  return allowed.has(origin);
+}
 export const adminMenu = () => ({
   inline_keyboard: [
     [{ text: "🌐 Открыть сайт", url: siteUrl() }],

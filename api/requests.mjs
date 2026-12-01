@@ -13,7 +13,7 @@ import {
   configured,
   readBody,
   statusButtons,
-  siteUrl,
+  allowedOrigin,
 } from "../server/telegram.mjs";
 import { randomUUID } from "node:crypto";
 
@@ -125,7 +125,7 @@ export default async function handler(req, res) {
       .status(503)
       .json({ error: "Приём заявок временно недоступен. Попробуйте позже." });
   const origin = req.headers.origin;
-  if (origin && origin !== new URL(siteUrl()).origin)
+  if (!allowedOrigin(origin))
     return res.status(403).json({ error: "Недопустимый источник запроса" });
   let raw, data;
   try {
@@ -170,13 +170,25 @@ export default async function handler(req, res) {
   const id = randomUUID();
   const promise = (async () => {
     try {
-      await telegram("sendMessage", {
+      const message = await telegram("sendMessage", {
         chat_id: process.env.TELEGRAM_ADMIN_ID,
         parse_mode: "HTML",
         ...requestCard(data, id),
       });
+      console.info("request_delivery", {
+        id,
+        status: "delivered",
+        messageId: message.message_id,
+        kind: data.kind,
+      });
       return { ok: true, id };
-    } catch {
+    } catch (error) {
+      console.error("request_delivery", {
+        id,
+        status: "failed",
+        code: Number(error.code || 0),
+        kind: data.kind,
+      });
       recent.delete(key);
       return null;
     }

@@ -3,6 +3,14 @@ import assert from "node:assert/strict";
 import requests, { validateRequest, requestCard } from "../api/requests.mjs";
 import webhook from "../api/telegram.mjs";
 import { randomUUID } from "node:crypto";
+import { allowedOrigin } from "../server/telegram.mjs";
+test("источник: основной адрес и явно разрешённый alias, чужой адрес запрещён", () => {
+  process.env.ALLOWED_ORIGINS = "https://motorpoint-fdg-580f.vercel.app";
+  assert.equal(allowedOrigin("https://motorpoint.vercel.app"), true);
+  assert.equal(allowedOrigin("https://motorpoint-fdg-580f.vercel.app"), true);
+  assert.equal(allowedOrigin("https://evil.example"), false);
+  delete process.env.ALLOWED_ORIGINS;
+});
 const payload = () => ({
   kind: "inquiry",
   name: "Тестовый клиент",

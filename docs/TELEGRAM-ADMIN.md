@@ -1,5 +1,12 @@
 # Telegram-администратор
 
+Диагностика: после успешной доставки форма показывает первые 8 знаков номера заявки.
+Журнал Vercel содержит request_delivery: id, status, messageId или числовой код
+ошибки Telegram. Контакты и токен в журнал не записываются. Ошибка отправки
+автоматически получает фокус и прокрутку в видимую область формы.
+SITE_URL, VERCEL_PROJECT_PRODUCTION_URL, VERCEL_URL и явный список ALLOWED_ORIGINS
+определяют разрешённые адреса форм; произвольные домены запрещены.
+
 Секреты задаются в Vercel Environment Variables: TELEGRAM_BOT_TOKEN, TELEGRAM_ADMIN_ID,
 TELEGRAM_WEBHOOK_SECRET и SITE_URL. Никогда не используйте префикс VITE_ для секретов.
 

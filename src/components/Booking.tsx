@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CalendarDays,
   ChevronLeft,
@@ -219,6 +219,17 @@ export default function BookingSection({
   const [consent, setConsent] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [receipt, setReceipt] = useState("");
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (error) {
+      errorRef.current?.focus();
+      errorRef.current?.scrollIntoView({
+        block: "center",
+        behavior: "instant",
+      });
+    }
+  }, [error]);
   const guard = useRef(false);
   const formRef = useRef<HTMLDivElement>(null);
   function navigate(next: number) {
@@ -298,8 +309,8 @@ export default function BookingSection({
     guard.current = true;
     setSaving(true);
     try {
-      if (deliveryEnabled)
-        await sendRequest({
+      if (deliveryEnabled) {
+        const result = await sendRequest({
           kind: "booking",
           requestId: requestId.current,
           name,
@@ -314,6 +325,8 @@ export default function BookingSection({
           time,
           editingId,
         });
+        setReceipt(result.id);
+      }
       onSave();
       setName("");
       setPhone("");
@@ -366,6 +379,9 @@ export default function BookingSection({
                   ? "Администратор получил заявку и свяжется с вами для подтверждения времени. Копия выбора сохранена на этом устройстве."
                   : "Запись сохранена на этом устройстве; заявка в сервис не отправлена."}
               </p>
+              {receipt && (
+                <p className="fine">Номер заявки: {receipt.slice(0, 8)}</p>
+              )}
               <div className="button-row">
                 <button className="button primary" onClick={openGarage}>
                   Открыть мой гараж
@@ -613,7 +629,12 @@ export default function BookingSection({
                   </div>
                 )}
                 {error && (
-                  <p className="form-error" role="alert">
+                  <p
+                    className="form-error"
+                    role="alert"
+                    ref={errorRef}
+                    tabIndex={-1}
+                  >
                     {error}
                   </p>
                 )}

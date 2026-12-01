@@ -1,0 +1,307 @@
+.forge-stage > .forge-hero {
+  min-height: max(700px, calc(100svh - var(--header-height) - 32px));
+  background: var(--bg);
+}
+.forge-hero > picture {
+  inset: 0 0 0 25%;
+  z-index: 0;
+}
+.forge-hero .hero-image {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 65% center;
+}
+.forge-scene-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      #121417 0%,
+      #121417f5 25%,
+      #121417d9 42%,
+      #12141735 72%
+    ),
+    linear-gradient(0deg, #121417d9, transparent 35%);
+}
+.forge-hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: clamp(110px, 15vh, 190px) clamp(28px, 4vw, 88px) 140px;
+}
+.forge-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  margin: 0 0 28px;
+  color: var(--muted);
+}
+.forge-eyebrow > span {
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+.forge-hero h1 {
+  font-size: clamp(36px, 4.5vw, 82px);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  margin: 0 0 28px;
+  max-width: 100%;
+}
+.forge-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.forge-line {
+  display: block;
+}
+.forge-accent {
+  color: var(--accent);
+}
+.forge-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  transition:
+    translate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.9s;
+}
+.forge-description {
+  max-width: 430px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #ccd0d7;
+  margin: 0 0 28px;
+}
+.forge-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.forge-actions .button {
+  min-height: 52px;
+  font-size: 14px;
+  gap: 12px;
+}
+.forge-actions .secondary {
+  border-color: #ffffff66;
+  background: transparent;
+}
+.forge-actions .secondary:hover,
+.forge-actions .secondary:focus-visible {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.forge-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.forge-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    #ffffff60 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.forge-sheen:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.forge-trust {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 32px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 620px;
+}
+.forge-trust li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.forge-trust svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.forge-bottom {
+  position: absolute;
+  inset: auto clamp(28px, 4vw, 88px) 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  z-index: 3;
+  font-size: 12px;
+  color: var(--muted);
+}
+.forge-bottom a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+}
+.forge-bottom a:hover {
+  color: var(--accent);
+}
+.forge-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: #121417;
+  animation: forge-splash-failsafe 0.2s 3s forwards;
+}
+@keyframes forge-splash-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.forge-wordmark {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 144px);
+  font-weight: 500;
+  transform-origin: top left;
+  white-space: nowrap;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+.forge-wordmark > span {
+  display: inline-block;
+}
+.forge-ember {
+  color: var(--accent);
+  width: 0.25em;
+  height: 0.25em;
+  margin-left: 0.166667em;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.desktop-nav a {
+  position: relative;
+}
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s;
+}
+.desktop-nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .forge-letter:hover {
+    translate: 0 0.07em;
+    scale: 1.04 0.9;
+    color: var(--accent);
+    transition:
+      translate 0.07s,
+      scale 0.07s,
+      color 0.07s;
+  }
+}
+@media (max-width: 767px) {
+  .forge-stage > .forge-hero {
+    min-height: max(730px, calc(100svh - var(--header-height) - 32px));
+  }
+  .forge-hero > picture {
+    inset: 0;
+  }
+  .forge-hero .hero-image {
+    object-position: 60% center;
+  }
+  .forge-scene-shade {
+    background:
+      linear-gradient(90deg, #121417db, #12141780),
+      linear-gradient(0deg, #121417 0%, transparent 65%);
+  }
+  .forge-hero-content {
+    padding: 86px 22px 145px;
+  }
+  .forge-hero h1 {
+    font-size: clamp(22px, 5.8vw, 44px);
+    line-height: 1.25;
+    margin-bottom: 24px;
+  }
+  .forge-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    margin-bottom: 30px;
+  }
+  .forge-description {
+    font-size: 15px;
+    max-width: 360px;
+  }
+  .forge-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .forge-actions .button {
+    font-size: 13px;
+    padding: 14px 18px;
+  }
+  .forge-trust {
+    flex-direction: column;
+    gap: 12px;
+    font-size: 11px;
+    margin-top: 28px;
+  }
+  .forge-bottom {
+    inset: auto 22px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .forge-bottom a {
+    align-self: flex-end;
+  }
+}
+@media (max-height: 600px) and (min-width: 768px) {
+  .forge-hero-content {
+    padding-top: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge-letter,
+  .desktop-nav a::after {
+    transition: none;
+  }
+  .forge-sheen::after {
+    display: none;
+  }
+  .forge-splash {
+    display: none;
+  }
+}

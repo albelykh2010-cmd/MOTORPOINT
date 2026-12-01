@@ -1,0 +1,614 @@
+/* Seven-section reading page; detailed tasks open in a shared dialog. */
+.forge-hero h1 {
+  font-size: clamp(32px, 3.62vw, 52px);
+  line-height: 1.08;
+}
+.forge-description {
+  font-size: 18px;
+  max-width: 490px;
+  margin-bottom: 32px;
+}
+.forge-actions {
+  align-items: center;
+  gap: 16px;
+}
+.forge-actions .primary {
+  min-height: 64px;
+  padding: 20px 28px;
+  font-size: 16px;
+  min-width: 274px;
+  box-shadow: 0 10px 28px -16px #ffb54780;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.3s;
+}
+.forge-actions .primary:focus-visible {
+  box-shadow:
+    0 12px 38px -8px #ffb54790,
+    0 0 50px -14px #ffb54770;
+}
+@media (hover: hover) and (pointer: fine) {
+  .forge-actions .primary:hover {
+    box-shadow:
+      0 12px 38px -8px #ffb54790,
+      0 0 50px -14px #ffb54770;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge-actions .primary {
+    transition: none;
+  }
+}
+.forge-actions .secondary {
+  min-height: 58px;
+  padding: 18px 24px;
+  font-size: 15px;
+}
+.multi-step-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.multi-step-status > span:first-child {
+  color: var(--accent);
+}
+.multi-step-track {
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.multi-step-track > div {
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}
+.multi-step-markers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 18px 0 30px;
+  padding: 0;
+}
+.multi-step-markers button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: var(--muted);
+  background: transparent;
+  min-height: 44px;
+  font-size: 14px;
+}
+.multi-step-number {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 12px;
+}
+.multi-step-markers .current button {
+  color: var(--text);
+}
+.multi-step-markers .current .multi-step-number {
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px #ffb5470e;
+}
+.multi-step-markers .complete .multi-step-number {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.multi-step-panel {
+  min-width: 0;
+}
+.workspace-modal .booking-content {
+  padding-top: 0;
+}
+.workspace-modal #booking > .container > .section-heading h2 {
+  font-size: 26px;
+}
+.workspace-modal #booking .booking-content > div > .estimate-summary {
+  margin-top: 28px;
+}
+@media (max-width: 767px) {
+  .forge-hero h1 {
+    font-size: clamp(21px, 6.2vw, 43px);
+  }
+  .forge-description {
+    font-size: 16px;
+  }
+  .forge-actions {
+    align-items: flex-start;
+  }
+  .forge-actions .primary {
+    min-height: 60px;
+    font-size: 15px;
+    min-width: 0;
+    padding: 18px 22px;
+  }
+  .forge-actions .secondary {
+    min-height: 54px;
+    font-size: 14px;
+    padding: 16px 20px;
+  }
+  .multi-step-markers {
+    gap: 8px;
+    margin: 16px 0 24px;
+  }
+  .multi-step-markers button {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .workspace-modal #booking > .container > .section-heading h2 {
+    font-size: 22px;
+  }
+}
+.strip-controls {
+  display: none;
+}
+@media (max-width: 767px) {
+  .strip-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: -8px 0 16px;
+  }
+  .strip-controls .icon-button {
+    border: 1px solid var(--border);
+    border-radius: 50%;
+  }
+}
+main > .section {
+  padding-block: 68px;
+}
+main .section-heading {
+  margin-bottom: 28px;
+}
+#services .compact-services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+#services .compact-service {
+  min-height: 100px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+#services .compact-service b {
+  font-size: 15px;
+}
+#about .about-intro {
+  margin-bottom: 16px;
+}
+#about .button-row {
+  margin-top: 16px;
+}
+#about .perspective-stage {
+  height: 360px;
+}
+#about .perspective-card {
+  height: 290px;
+}
+#about .perspective-caption {
+  min-height: 80px;
+}
+#team .team-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+#team .team-person {
+  display: block;
+}
+#team .team-person > img {
+  aspect-ratio: 3/4;
+  object-fit: contain;
+  height: auto;
+  max-height: 310px;
+  background: var(--surface);
+  margin-bottom: 16px;
+}
+#team .team-person h3 {
+  font-size: 16px;
+}
+#team .team-role {
+  margin: 0 0 6px;
+}
+#team .team-person > div {
+  padding: 0;
+}
+#reviews .review {
+  margin: 0;
+}
+#reviews .reviews-more {
+  margin-top: 20px;
+}
+#faq .faq-pro {
+  max-width: none;
+}
+#faq .faq-pro-row h3 > button {
+  padding: 14px 18px;
+  min-height: 58px;
+}
+.faq-more {
+  align-self: flex-start;
+  min-height: 44px;
+}
+.site-footer {
+  padding-block: 24px;
+}
+.footer-top {
+  padding-bottom: 18px;
+  gap: 24px;
+}
+.footer-top p {
+  display: none;
+}
+.footer-top nav {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.workspace-modal {
+  width: min(1160px, calc(100vw - 48px));
+  max-width: 1160px;
+  max-height: 94svh;
+  padding: 0;
+}
+.workspace-modal .modal-heading {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: var(--bg);
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+}
+.workspace-modal .modal-heading h2 {
+  font-size: 20px;
+}
+.workspace-modal .modal-body {
+  padding: 24px 28px 32px;
+}
+.workspace-modal .section {
+  padding: 0;
+  background: transparent;
+  min-height: 0;
+}
+.workspace-modal .container {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+.workspace-modal .section-heading {
+  margin-bottom: 24px;
+}
+.workspace-modal .section-heading h2 {
+  font-size: 24px;
+}
+.workspace-modal .section-heading p {
+  font-size: 14px;
+}
+.workspace-modal .prices-section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.workspace-modal .booking-shell {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.workspace-modal .booking-content {
+  padding-inline: 0;
+}
+.workspace-modal .calculator-layout {
+  gap: 24px;
+}
+.workspace-modal .estimate-summary {
+  position: static;
+}
+.workspace-modal .cases-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.workspace-tabs {
+  display: flex;
+  gap: 24px;
+  padding-bottom: 24px;
+}
+.workspace-tabs button {
+  min-height: 44px;
+  color: var(--muted);
+}
+.workspace-tabs button[aria-current] {
+  color: var(--accent);
+}
+.workspace-modal .mobile-estimate-bar {
+  display: none;
+}
+/* A quiet right-edge hover target stays reachable while its contents fade. */
+.section-navigator {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  min-height: 320px;
+  z-index: 45;
+}
+.section-nav-trigger {
+  position: absolute;
+  right: 0;
+  top: calc(50% - 24px);
+  width: 44px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.section-nav-rail {
+  position: absolute;
+  right: 10px;
+  height: 64px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+.section-current {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  color: #c7cbd2;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.is-scrolling .section-current,
+.is-scrolling .section-nav-trigger,
+.section-nav-trigger:focus-visible {
+  opacity: 0.75;
+}
+.section-nav-panel {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 230px;
+  padding: 16px 14px;
+  transform: translate(8px, -50%);
+  background: #171b20f5;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.22s,
+    transform 0.22s,
+    visibility 0.22s;
+  box-shadow: 0 18px 48px #0005;
+}
+.section-navigator.is-open {
+  width: 260px;
+}
+.section-navigator.is-open .section-nav-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(0, -50%);
+}
+.section-navigator.is-open .section-current,
+.section-navigator.is-open .section-nav-trigger {
+  opacity: 0;
+}
+.tree-nav {
+  position: relative;
+}
+.tree-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 24px;
+}
+.tree-nav li a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.tree-nav li a[aria-current],
+.tree-nav li a:hover {
+  color: var(--text);
+}
+.tree-rail {
+  position: absolute;
+  left: 9px;
+  top: 0;
+  bottom: 22px;
+  width: 1px;
+  background: var(--border);
+}
+.tree-run {
+  position: absolute;
+  left: 9px;
+  top: 0;
+  width: 1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.tree-marker {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 1px;
+  pointer-events: none;
+}
+.tree-highlight {
+  position: absolute;
+  left: 24px;
+  right: 0;
+  top: 0;
+  height: 44px;
+  background: #ffffff08;
+  border-radius: 8px;
+  pointer-events: none;
+}
+body:has(dialog[open]) .section-navigator {
+  display: none;
+}
+@media (max-width: 767px) {
+  main > .section {
+    padding-block: 48px;
+  }
+  #services .compact-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #services .compact-service {
+    padding: 14px 12px;
+    min-height: 112px;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  #services .compact-service > svg:first-child {
+    width: 18px;
+    height: 18px;
+  }
+  #services .compact-service > svg:last-child {
+    display: none;
+  }
+  #services .compact-service b {
+    font-size: 13px;
+  }
+  #services .compact-service small {
+    font-size: 12px;
+  }
+  #team .team-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding-bottom: 12px;
+  }
+  #team .team-person {
+    flex: 0 0 70%;
+    scroll-snap-align: start;
+  }
+  #team .team-person > img {
+    max-height: 310px;
+    width: 100%;
+  }
+  #team .section-heading > .fine {
+    display: none;
+  }
+  #reviews .reviews-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+  }
+  #reviews .review {
+    flex: 0 0 90%;
+    scroll-snap-align: start;
+    padding: 22px;
+  }
+  #about .perspective-stage {
+    height: 275px;
+  }
+  #about .perspective-card {
+    height: 230px;
+  }
+  #about .perspective-caption {
+    min-height: 106px;
+  }
+  #about .about-copy p {
+    font-size: 15px;
+  }
+  #contacts .map-container {
+    min-height: 280px;
+    height: 280px;
+  }
+  #contacts .contacts-layout {
+    gap: 24px;
+  }
+  .footer-top {
+    display: none;
+  }
+  .footer-bottom {
+    padding-top: 0;
+  }
+  .workspace-modal {
+    width: 100%;
+    max-width: none;
+    height: 100svh;
+    max-height: 100svh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .workspace-modal .modal-heading {
+    padding: 16px 20px;
+  }
+  .workspace-modal .modal-heading h2 {
+    font-size: 16px;
+  }
+  .workspace-modal .modal-body {
+    padding: 16px 20px 32px;
+  }
+  .workspace-modal .calculator-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  .workspace-modal .cases-grid {
+    grid-template-columns: 1fr;
+  }
+  .workspace-modal .booking-steps {
+    gap: 8px;
+  }
+  .workspace-modal .booking-steps li {
+    min-width: 0;
+  }
+  .section-navigator {
+    top: auto;
+    bottom: 90px;
+    transform: none;
+    min-height: 48px;
+  }
+  .section-nav-panel {
+    top: auto;
+    bottom: 0;
+    transform: translate(8px, 0);
+  }
+  .section-navigator.is-open .section-nav-panel {
+    transform: translate(0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-nav-trigger,
+  .section-current,
+  .section-nav-panel {
+    transition: none;
+  }
+}

@@ -1,0 +1,124 @@
+/* Floating navigation keeps its original layout space, so the hero does not jump. */
+.map-wrap {
+  position: relative;
+}
+.symptom-help {
+  display: inline-flex;
+  min-height: 44px;
+  margin-bottom: 16px;
+}
+.site-header,
+.site-header.scrolled {
+  width: 100%;
+  height: 85px;
+  top: 12px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.site-header .header-inner {
+  max-width: 1408px;
+  width: calc(100% - 32px);
+  height: 84px;
+  min-height: 0;
+  padding: 0 24px;
+  border: 1px solid #ffffff12;
+  border-radius: 20px;
+  background: #121417f5;
+  box-shadow: 0 12px 32px -20px #000b;
+  transition:
+    width 0.45s var(--ease),
+    max-width 0.45s var(--ease),
+    height 0.45s var(--ease),
+    background 0.3s;
+}
+.site-header.scrolled .header-inner {
+  max-width: 1344px;
+  width: calc(100% - 96px);
+  height: 64px;
+  background: #171b20f2;
+  backdrop-filter: blur(16px);
+}
+.site-header .mobile-nav {
+  background: var(--bg);
+  margin: 8px 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+main > .section > .container,
+.site-footer > .container {
+  width: calc(100% - 64px);
+  max-width: 1408px;
+}
+.scroll-reveal {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.65s var(--ease) var(--reveal-delay, 0ms),
+    translate 0.65s var(--ease) var(--reveal-delay, 0ms);
+}
+.scroll-reveal.is-revealed,
+.scroll-reveal:focus-within {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (max-width: 1024px) {
+  .site-header .header-inner {
+    padding-inline: 16px;
+  }
+  .site-header.scrolled .header-inner {
+    width: calc(100% - 32px);
+  }
+}
+@media (max-width: 767px) {
+  .site-header,
+  .site-header.scrolled {
+    height: 77px;
+    top: 8px;
+  }
+  .site-header .header-inner {
+    width: calc(100% - 16px);
+    height: 68px;
+    padding-inline: 12px;
+    gap: 12px;
+  }
+  .site-header.scrolled .header-inner {
+    width: calc(100% - 24px);
+    height: 60px;
+  }
+  main > .section > .container,
+  .site-footer > .container {
+    width: calc(100% - 40px);
+  }
+  .site-header .logo {
+    font-size: clamp(16px, 4.2vw, 24px);
+    align-self: center;
+    align-items: center;
+    line-height: 1;
+  }
+  .site-header .logo > span {
+    transform: translateY(4px);
+  }
+  .site-header .header-actions {
+    gap: 12px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+  .footer-bottom > div {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .site-header .header-inner {
+    transition: none;
+  }
+}

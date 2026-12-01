@@ -1,0 +1,168 @@
+.perspective-gallery {
+  --card-width: min(480px, 72vw);
+  margin-top: 24px;
+}
+.perspective-stage {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  perspective: 1400px;
+  overflow: clip;
+  touch-action: pan-y;
+}
+.perspective-card {
+  position: absolute;
+  width: var(--card-width);
+  height: 340px;
+  top: 30px;
+  left: calc(50% - var(--card-width) / 2);
+  transform: translate3d(
+      calc(var(--distance) * var(--card-width) * 0.74),
+      0,
+      calc(var(--depth) * -110px)
+    )
+    rotateY(var(--angle)) scale(calc(1 - var(--depth) * 0.04));
+  transition:
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 500ms;
+}
+.perspective-gallery .perspective-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 18px;
+  border: 1px solid #ffffff30;
+  overflow: hidden;
+  box-shadow: 0 24px 36px -24px #0009;
+  padding: 0;
+  display: block;
+}
+.perspective-gallery .perspective-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none;
+}
+.perspective-gallery .perspective-photo:disabled { opacity: 1; cursor: default; }
+.perspective-gallery .perspective-photo:disabled .photo-expand { display: none; }
+.perspective-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, #000b);
+  pointer-events: none;
+}
+.perspective-gallery .photo-expand {
+  z-index: 2;
+  bottom: 20px;
+  right: 20px;
+}
+.perspective-photo-title {
+  position: absolute;
+  z-index: 2;
+  left: 24px;
+  right: 80px;
+  bottom: 27px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  text-align: left;
+  color: white;
+}
+.perspective-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding: 0 8px;
+}
+.perspective-caption {
+  max-width: 600px;
+  min-height: 98px;
+}
+.perspective-caption h3 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+.perspective-caption p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.perspective-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.perspective-controls button {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+}
+.perspective-controls button:hover:not(:disabled) {
+  background: #ffb54712;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.perspective-controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.perspective-count {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.perspective-count span {
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .perspective-stage {
+    height: 300px;
+  }
+  .perspective-card {
+    height: 245px;
+    top: 20px;
+  }
+  .perspective-photo-title {
+    left: 18px;
+    bottom: 20px;
+    font-size: 14px;
+    right: 60px;
+  }
+  .perspective-gallery .photo-expand {
+    right: 12px;
+    bottom: 15px;
+  }
+  .perspective-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 0;
+  }
+  .perspective-caption {
+    min-height: 116px;
+  }
+  .perspective-caption h3 {
+    font-size: 18px;
+  }
+  .perspective-caption p {
+    font-size: 15px;
+  }
+  .perspective-controls {
+    align-self: flex-end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .perspective-card {
+    transition: none;
+  }
+}

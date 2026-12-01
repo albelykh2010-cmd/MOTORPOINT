@@ -1,0 +1,128 @@
+.feature-08-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 56px;
+  padding: 0 8px;
+}
+.feature-08-card {
+  position: relative;
+  padding: 36px 32px;
+  background: radial-gradient(ellipse at 25% 0%, #ffb5470d, transparent 72%);
+}
+.feature-08-content {
+  position: relative;
+  z-index: 1;
+}
+.feature-08-content h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 16px;
+  font-family: var(--font-body, "Montserrat", sans-serif);
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+.feature-08-content h3 svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--muted);
+  transition: color 200ms;
+}
+.feature-08-content p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+.feature-08-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle 240px at var(--mx, 50%) var(--my, 0%),
+    #ffb54724,
+    transparent 70%
+  );
+  transition: opacity 300ms;
+}
+.feature-08-rail {
+  position: absolute;
+  background: var(--border);
+  pointer-events: none;
+}
+.feature-08-rail.vertical {
+  top: -12px;
+  bottom: -12px;
+  width: 1px;
+}
+.feature-08-rail.horizontal {
+  left: -12px;
+  right: -12px;
+  height: 1px;
+}
+.feature-08-rail.vertical.start {
+  left: 0;
+}
+.feature-08-rail.vertical.end {
+  right: 0;
+}
+.feature-08-rail.horizontal.start {
+  top: 0;
+}
+.feature-08-rail.horizontal.end {
+  bottom: 0;
+}
+.feature-08-cross {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  width: 18px;
+  height: 18px;
+  color: #a5aab3;
+  top: -9px;
+  left: -9px;
+}
+.feature-08-cross.is-end {
+  top: auto;
+  left: auto;
+  bottom: -9px;
+  right: -9px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .feature-08-card:hover .feature-08-spotlight {
+    opacity: 1;
+  }
+  .feature-08-card:hover h3 svg {
+    color: var(--accent);
+  }
+}
+@media (max-width: 640px) {
+  .feature-08-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 40px;
+  }
+  .feature-08-card {
+    padding: 28px 22px;
+  }
+  .feature-08-content h3 {
+    font-size: 17px;
+    gap: 12px;
+  }
+  .feature-08-content p {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-08-spotlight,
+  .feature-08-content h3 svg {
+    transition: none;
+  }
+  .feature-08-card:hover .feature-08-spotlight {
+    opacity: 0;
+  }
+}

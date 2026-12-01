@@ -59,7 +59,7 @@ for (const viewport of [
       await booking
         .getByRole("button", { name: "Далее: дата и время" })
         .click();
-      await booking.locator(".day:not([disabled])").first().click();
+      await booking.locator(".day:not([disabled])").last().click();
       await booking.locator(".time-slot:not([disabled])").first().click();
       await booking.getByRole("button", { name: "Далее: контакты" }).click();
       await booking
@@ -92,7 +92,25 @@ for (const viewport of [
       );
       expect(stored).not.toMatch(/Тестовый Клиент|79991234567|Текст не должен/);
       const first = JSON.parse(stored).bookings[0];
-      await booking.getByRole("button", { name: "Открыть мой гараж" }).click();
+      await booking
+        .getByRole("button", { name: "Вернуться на главную" })
+        .click();
+      await expect(page.locator("dialog[open]")).toHaveCount(0);
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(3);
+      if (viewport.width < 768) {
+        await page
+          .getByRole("button", { name: "Открыть меню", exact: true })
+          .click();
+        await page
+          .locator("#mobile-menu")
+          .getByRole("button", { name: "Мой гараж", exact: true })
+          .click();
+      } else {
+        await page
+          .locator("header")
+          .getByRole("button", { name: "Мой гараж", exact: true })
+          .click();
+      }
       const dialog = page.getByRole("dialog");
       await dialog.getByRole("tab", { name: "Записи", exact: true }).click();
       await expect(dialog.getByText("Сохранено на устройстве")).toBeVisible();

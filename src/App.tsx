@@ -395,34 +395,48 @@ export default function App() {
               text="О записи, качестве работ и общении с сервисом."
             />
             <StripControls target="review-roster" label="Отзывы" />
-            <div
-              className="reviews-grid"
-              id="review-roster"
-              tabIndex={0}
-              role="region"
-              aria-label="Отзывы клиентов"
-            >
-              {content.reviews.slice(0, moreReviews ? 6 : 2).map((r) => (
-                <Reveal as="article" className="review" key={r.name}>
-                  <div className="review-person">
-                    <span className="avatar">{r.initials}</span>
-                    <div>
-                      <h3>{r.name}</h3>
-                      <span className="stars" aria-label={`${r.stars} из 5`}>
-                        {"★".repeat(r.stars)}
-                        <span aria-hidden="true">
-                          {"☆".repeat(5 - r.stars)}
-                        </span>
-                      </span>
-                    </div>
-                  </div>
-                  <p>{r.text}</p>
-                  <span className="review-service">{r.service}</span>
-                </Reveal>
+            <div className="reviews-layout">
+              {[
+                content.reviews.slice(0, 2),
+                ...(moreReviews ? [content.reviews.slice(2, 6)] : []),
+              ].map((group, groupIndex) => (
+                <div
+                  className={`reviews-grid ${groupIndex ? "reviews-extra" : ""}`}
+                  id={groupIndex ? "extra-reviews" : "review-roster"}
+                  key={groupIndex}
+                  tabIndex={groupIndex ? undefined : 0}
+                  role="region"
+                  aria-label={
+                    groupIndex ? "Дополнительные отзывы" : "Отзывы клиентов"
+                  }
+                >
+                  {group.map((r) => (
+                    <Reveal as="article" className="review" key={r.name}>
+                      <div className="review-person">
+                        <span className="avatar">{r.initials}</span>
+                        <div>
+                          <h3>{r.name}</h3>
+                          <span
+                            className="stars"
+                            aria-label={`${r.stars} из 5`}
+                          >
+                            {"★".repeat(r.stars)}
+                            <span aria-hidden="true">
+                              {"☆".repeat(5 - r.stars)}
+                            </span>
+                          </span>
+                        </div>
+                      </div>
+                      <p>{r.text}</p>
+                      <span className="review-service">{r.service}</span>
+                    </Reveal>
+                  ))}
+                </div>
               ))}
             </div>
             <button
               className="button secondary reviews-more"
+              aria-expanded={moreReviews}
               onClick={() => setMoreReviews(!moreReviews)}
             >
               {moreReviews ? "Свернуть отзывы" : "Ещё отзывы"}
@@ -591,6 +605,23 @@ export default function App() {
                   setTime={setTime}
                   onSave={save}
                   openGarage={openGarage}
+                  onHome={() => {
+                    setWorkspace(null);
+                    history.replaceState(
+                      null,
+                      "",
+                      location.pathname + location.search + "#hero",
+                    );
+                    requestAnimationFrame(() =>
+                      window.scrollTo({
+                        top: 0,
+                        behavior: matchMedia("(prefers-reduced-motion: reduce)")
+                          .matches
+                          ? "instant"
+                          : "smooth",
+                      }),
+                    );
+                  }}
                   onNew={() => {
                     setEditingId(undefined);
                     setDate("");

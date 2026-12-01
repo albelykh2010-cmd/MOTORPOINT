@@ -181,6 +181,7 @@ export default function BookingSection({
   onSave,
   openGarage,
   onNew,
+  onHome,
 }: {
   vehicle: Vehicle;
   setVehicle: (v: Vehicle) => void;
@@ -195,6 +196,7 @@ export default function BookingSection({
   onSave: () => void;
   openGarage: () => void;
   onNew: () => void;
+  onHome: () => void;
 }) {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -344,9 +346,9 @@ export default function BookingSection({
                 >
                   Создать ещё запись
                 </button>
-                <a href="#hero" className="text-button">
+                <button type="button" className="text-button" onClick={onHome}>
                   Вернуться на главную
-                </a>
+                </button>
               </div>
             </motion.div>
           ) : (

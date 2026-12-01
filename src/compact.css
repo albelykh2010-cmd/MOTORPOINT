@@ -233,6 +233,14 @@ main .section-heading {
 #reviews .review {
   margin: 0;
 }
+.reviews-layout {
+  display: grid;
+  gap: 24px;
+}
+.strip-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
 #reviews .reviews-more {
   margin-top: 20px;
 }
@@ -514,8 +522,9 @@ body:has(dialog[open]) .section-navigator {
     padding-bottom: 12px;
   }
   #team .team-person {
-    flex: 0 0 70%;
-    scroll-snap-align: start;
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    text-align: center;
   }
   #team .team-person > img {
     max-height: 310px;
@@ -531,9 +540,19 @@ body:has(dialog[open]) .section-navigator {
     padding-bottom: 12px;
   }
   #reviews .review {
-    flex: 0 0 90%;
-    scroll-snap-align: start;
-    padding: 22px;
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    padding: 18px;
+  }
+  #reviews .reviews-extra {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: visible;
+    gap: 16px;
+  }
+  #reviews .review p {
+    font-size: 14px;
+    line-height: 1.65;
   }
   #about .perspective-stage {
     height: 275px;

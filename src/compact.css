@@ -1,5 +1,6 @@
 /* Seven-section reading page; detailed tasks open in a shared dialog. */
 .forge-hero h1 {
+  font-weight: 800;
   font-size: clamp(32px, 3.62vw, 52px);
   line-height: 1.08;
 }
